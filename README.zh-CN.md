@@ -83,7 +83,7 @@ composer update
 
 ## 文档
 
-开发者文档介绍了哪些包和文件计入、如何引导安装插件、引用如何到达构建，以及每条错误消息：[SuperKernel Composer Source Reference Plugin](https://github.com/super-kernel/.github/blob/main/docs/components/composer-source-reference-plugin.zh-CN.md)。
+开发者文档介绍了哪些包和文件计入、如何引导安装插件、引用如何到达构建，以及每条错误消息：[SuperKernel Composer Source Reference Plugin](https://github.com/super-kernel/.github/blob/main/docs/zh-CN/components/composer-source-reference-plugin.md)。
 
 ## 许可证
 
