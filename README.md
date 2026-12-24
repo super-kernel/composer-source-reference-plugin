@@ -83,7 +83,7 @@ composer update
 
 ## Documentation
 
-The developer documentation describes which packages and files count, bootstrapping the plugin, how the reference reaches the build, and every error message: [SuperKernel Composer Source Reference Plugin](https://github.com/super-kernel/.github/blob/main/docs/components/composer-source-reference-plugin.md).
+The developer documentation describes which packages and files count, bootstrapping the plugin, how the reference reaches the build, and every error message: [SuperKernel Composer Source Reference Plugin](https://github.com/super-kernel/.github/blob/main/docs/en/components/composer-source-reference-plugin.md).
 
 ## License
 
