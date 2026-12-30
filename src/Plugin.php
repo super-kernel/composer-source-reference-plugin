@@ -19,6 +19,12 @@ use function is_string;
 use function realpath;
 use function str_starts_with;
 
+/**
+ * Gives each `super-kernel/*` package that Composer resolves from a path repository a reference derived from its
+ * production autoload sources, so that `composer update` records every change to them in `composer.lock`.
+ *
+ * Composer loads it through the `extra.class` of this package.
+ */
 final class Plugin implements PluginInterface, EventSubscriberInterface
 {
     private ?SourceReferenceGenerator $generator = null;
@@ -31,6 +37,9 @@ final class Plugin implements PluginInterface, EventSubscriberInterface
         ];
     }
 
+    /**
+     * @throws RuntimeException When the Composer project root cannot be resolved
+     */
     public function activate(Composer $composer, IOInterface $io): void
     {
         $workingDirectory = getcwd();
@@ -53,6 +62,10 @@ final class Plugin implements PluginInterface, EventSubscriberInterface
         $this->generator = null;
     }
 
+    /**
+     * @throws LogicException   When the plugin is not active
+     * @throws RuntimeException When a path package's sources cannot be read or its autoload paths are unsafe
+     */
     public function onPrePoolCreate(PrePoolCreateEvent $event): void
     {
         $generator = $this->generator ?? throw new LogicException('The source-reference plugin is not active.');

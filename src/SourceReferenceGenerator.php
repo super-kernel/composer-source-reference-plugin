@@ -22,6 +22,10 @@ use function str_contains;
 
 /**
  * Builds stable path-package references from Composer production-autoload inputs.
+ *
+ * Only Plugin uses it.
+ *
+ * @internal
  */
 final readonly class SourceReferenceGenerator
 {
@@ -29,6 +33,9 @@ final readonly class SourceReferenceGenerator
 
     private string $projectRoot;
 
+    /**
+     * @throws RuntimeException When the project root is not a directory
+     */
     public function __construct(string $projectRoot)
     {
         $canonicalRoot = realpath($projectRoot);
@@ -42,6 +49,10 @@ final readonly class SourceReferenceGenerator
 
     /**
      * @param array<string, mixed> $autoload
+     *
+     * @throws RuntimeException When the path package URL contains a null byte or its directory is unavailable, an
+     *                          autoload path or classmap exclusion is unsafe or malformed, or a source file cannot be
+     *                          hashed
      */
     public function generate(
         string $packageName,
